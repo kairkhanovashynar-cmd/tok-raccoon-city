@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Election Week in Raccoon City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+/* VOICE: a serious, beautiful election-week newspaper; calm, confident, editorial.
+   IDEA: "The Raccoon City Daily" — each task is one day's edition of the paper in the last week before the vote.
+   PICTURE: an illustrated dusk skyline of the capital with the parliament dome; every edition has its own illustration.
+   COLOUR/TYPE: the city's flag colours — emerald #0b7a63 and coral #e8553f — on white, deep ink #121826; Fraunces headlines, Inter text.
+   LAYOUT: hero poster, then one reading column (820px) of cards; sticky edition bar with timer; stacks on phones. */
+:root{--ink:#121826;--mute:#5b6474;--line:#e3e7ee;--paper:#fff;--soft:#f4f7f9;--em:#0b7a63;--em2:#0e9677;--emt:#e6f4ef;--co:#e8553f;--cot:#fdece8;--sun:#f2b84b;--sh:0 1px 2px rgba(18,24,38,.06),0 8px 24px rgba(18,24,38,.07)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding-inline:20px}
+.nocopy{-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0c2530 0%,#11414c 46%,#1c6a67 70%,#f0a476 100%);overflow:hidden}
+.hero svg.city{display:block;width:100%;height:clamp(170px,24vw,290px);margin-top:-30px}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:26px max(4vw,20px) 0}
+.paper{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.02em;color:#cfe6e1;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:10px}
+.paper b{font-family:Fraunces,serif;font-size:17px;color:#fff;letter-spacing:.01em}
+.hero h1{font-size:clamp(40px,7.4vw,76px);margin-top:clamp(22px,4vw,44px);max-width:15ch}
+.hero h1 em{font-style:italic;color:#ffcfb4}
+.hero .dek{font-size:clamp(16px,2vw,19px);color:#d8ece8;max-width:44ch;margin-top:12px}
+.count{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.count i{width:8px;height:8px;border-radius:50%;background:var(--co);box-shadow:0 0 0 4px rgba(232,85,63,.3);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(232,85,63,0)}}
+.np{position:absolute;right:max(4vw,20px);top:92px;width:clamp(260px,27vw,340px);transform:rotate(4deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(4deg) translateY(-8px)}}
+@media(max-width:900px){.np{display:none}}
+.hero.small .np{display:none}
+.hero.small .in{min-height:0;padding-bottom:20px}.hero.small svg.city,.hero.small .dek,.hero.small .count{display:none}
+@media(max-width:640px){.hero.small .paper span:not(#who){display:none}}
+.hero.small h1{font-size:clamp(26px,4vw,34px);margin-top:12px;max-width:none}
+</style>
+<header class="hero nocopy" id="hero">
+  <div class="in">
+    <svg class="np" viewBox="0 0 320 250" aria-hidden="true">
+      <rect x="0" y="0" width="320" height="250" rx="6" fill="#fbfbf8"/><rect x="0" y="0" width="320" height="250" rx="6" fill="none" stroke="#e1e3e8"/>
+      <text x="160" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="21" font-weight="700" fill="#121826">The Raccoon City Daily</text>
+      <path d="M18 44h284M18 48h284" stroke="#121826" stroke-width="1.2"/>
+      <text x="18" y="80" font-family="Fraunces,Georgia,serif" font-size="27" font-weight="700" fill="#e8553f">WHO DO YOU</text>
+      <text x="18" y="110" font-family="Fraunces,Georgia,serif" font-size="27" font-weight="700" fill="#e8553f">BELIEVE?</text>
+      <rect x="18" y="124" width="132" height="96" rx="4" fill="#dff1ea"/><path d="M38 206 l24-34 18 20 14-12 40 26z" fill="#0b7a63"/><circle cx="122" cy="148" r="10" fill="#f2b84b"/>
+      <g fill="#c9ced8"><rect x="164" y="126" width="138" height="6" rx="3"/><rect x="164" y="140" width="120" height="6" rx="3"/><rect x="164" y="154" width="132" height="6" rx="3"/><rect x="164" y="168" width="98" height="6" rx="3"/><rect x="164" y="186" width="138" height="6" rx="3"/><rect x="164" y="200" width="110" height="6" rx="3"/><rect x="164" y="214" width="126" height="6" rx="3"/></g>
+      <rect x="18" y="228" width="284" height="1.2" fill="#121826"/>
+    </svg>
+    <div class="paper"><b>The Raccoon City Daily</b><span>Election special · Knowledge and Politics</span><span id="who"></span></div>
+    <h1>Election Week in <em>Raccoon City</em></h1>
+    <p class="dek">Raccoon City is a fictional city-state. The presidential election is one week away, and every day brings new news. Read each edition like a knower, not a voter.</p>
+    <div class="count"><i></i>7 days to the vote · 6 editions · 50 minutes</div>
+  </div>
+  <svg class="city" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="dome" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7e3c6"/><stop offset="1" stop-color="#d79b73"/></linearGradient>
+      <linearGradient id="far" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b6f70"/><stop offset="1" stop-color="#1d5458"/></linearGradient>
+      <linearGradient id="near" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#123a43"/><stop offset="1" stop-color="#0b2730"/></linearGradient>
+      <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="7" rx="1" fill="#f6c879" opacity=".75"/></pattern>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="880" cy="250" r="150" fill="url(#sun)" opacity=".7"/>
+    <path d="M0 150 L90 100 L170 135 L260 82 L340 128 L430 92 L520 140 L640 96 L730 132 L820 88 L930 136 L1030 98 L1120 130 L1200 112 V300 H0Z" fill="#3f7f7c" opacity=".55"/>
+    <path d="M0 175 L120 128 L210 160 L320 120 L420 165 L560 130 L690 170 L800 132 L910 168 L1040 126 L1200 160 V300 H0Z" fill="#2f6d6b" opacity=".75"/>
+    <g fill="#e9f1ee" opacity=".55"><circle cx="1010" cy="70" r="16"/><circle cx="1030" cy="52" r="20"/><circle cx="1056" cy="40" r="17"/><circle cx="1084" cy="34" r="13"/><circle cx="930" cy="92" r="13"/><circle cx="944" cy="76" r="15"/><circle cx="962" cy="64" r="12"/></g>
+    <g fill="#24585a"><rect x="996" y="92" width="14" height="90"/><rect x="920" y="104" width="12" height="80"/><rect x="900" y="160" width="140" height="40"/><path d="M1040 200 v-24 l20-10 v10 l20-10 v10 l20-10 v34z"/></g>
+    <g fill="#24585a"><rect x="378" y="96" width="24" height="110"/><path d="M372 98 L390 72 L408 98Z"/><circle cx="390" cy="116" r="8" fill="#f2e2c4"/><path d="M390 111v5l3 2" stroke="#24585a" stroke-width="1.6" fill="none"/></g>
+    <path d="M-20 250 C 200 236, 330 222, 470 214" stroke="#1a4b52" stroke-width="12" fill="none"/>
+    <path d="M-20 250 C 200 236, 330 222, 470 214" stroke="#f2b84b" stroke-width="1.4" stroke-dasharray="10 9" fill="none" opacity=".6"/>
+    <g fill="#1a4b52"><rect x="60" y="244" width="8" height="56"/><rect x="190" y="236" width="8" height="64"/><rect x="320" y="226" width="8" height="74"/></g>
+    <g fill="url(#far)">
+      <rect x="0" y="170" width="70" height="130"/><rect x="60" y="140" width="50" height="160"/><rect x="105" y="185" width="80" height="115"/>
+      <rect x="980" y="150" width="60" height="150"/><rect x="1030" y="120" width="44" height="180"/><rect x="1070" y="175" width="130" height="125"/>
+      <rect x="250" y="160" width="40" height="140"/><rect x="860" y="175" width="70" height="125"/>
+    </g>
+    <!-- parliament -->
+    <g>
+      <rect x="455" y="196" width="290" height="104" fill="#e9c9a6"/>
+      <rect x="455" y="196" width="290" height="10" fill="#f8e6cf"/>
+      <g fill="#c48f6a"><rect x="478" y="214" width="12" height="80"/><rect x="510" y="214" width="12" height="80"/><rect x="542" y="214" width="12" height="80"/><rect x="646" y="214" width="12" height="80"/><rect x="678" y="214" width="12" height="80"/><rect x="710" y="214" width="12" height="80"/></g>
+      <rect x="560" y="150" width="80" height="50" fill="#e9c9a6"/><rect x="560" y="150" width="80" height="6" fill="#f8e6cf"/>
+      <path d="M560 152 Q600 70 640 152Z" fill="url(#dome)"/><path d="M600 82 Q617 110 630 148" stroke="#fff3e2" stroke-width="3" fill="none" opacity=".7"/>
+      <rect x="597" y="56" width="6" height="28" fill="#f8e6cf"/>
+      <path d="M603 56 h30 l-6 8 l6 8 h-30z" fill="#e8553f"/><path d="M603 64 h27" stroke="#0e9677" stroke-width="5"/>
+      <rect x="582" y="236" width="36" height="64" rx="18" fill="#7c4a35"/>
+      <rect x="440" y="290" width="320" height="10" fill="#d4ad88"/>
+    </g>
+    <g fill="url(#near)">
+      <rect x="0" y="210" width="120" height="90"/><rect x="130" y="180" width="70" height="120"/><rect x="205" y="225" width="120" height="75"/>
+      <rect x="330" y="195" width="80" height="105"/><rect x="790" y="200" width="90" height="100"/><rect x="885" y="225" width="120" height="75"/>
+      <rect x="1010" y="190" width="70" height="110"/><rect x="1085" y="230" width="115" height="70"/>
+    </g>
+    <g fill="url(#win)"><rect x="130" y="186" width="70" height="110"/><rect x="330" y="200" width="80" height="96"/><rect x="790" y="206" width="90" height="90"/><rect x="1010" y="196" width="70" height="100"/></g>
+    <g stroke="#0b2730" stroke-width="3"><line x1="250" y1="300" x2="250" y2="214"/><line x1="950" y1="300" x2="950" y2="214"/></g>
+    <path d="M250 214 h34 l-7 9 l7 9 h-34z" fill="#e8553f"/><path d="M950 214 h34 l-7 9 l7 9 h-34z" fill="#0e9677"/>
+    <g transform="translate(36 196) rotate(-3)"><rect x="18" y="58" width="6" height="50" fill="#0b2730"/><rect x="92" y="58" width="6" height="50" fill="#0b2730"/>
+      <rect x="0" y="0" width="116" height="62" rx="5" fill="#1f6b4c" stroke="#e8f2ec" stroke-width="2.5"/>
+      <text x="58" y="20" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#e8f2ec">WELCOME TO</text>
+      <text x="58" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">RACCOON</text>
+      <text x="58" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#fff">CITY</text></g>
+  </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{max-width:1100px;display:flex;align-items:center;gap:12px;padding-block:10px}
+.days{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px 8px;min-height:44px;min-width:64px;text-align:left;transition:border-color .2s,background .2s}
+.day b{display:block;font-size:14px;font-weight:600}
+.day .mini{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.day .mini span{display:block;height:100%;width:0;background:var(--em);border-radius:4px;transition:width .4s}
+.day:hover{border-color:#c5ccd8}
+.day.on{background:var(--ink);border-color:var(--ink);color:#fff}.day.on .mini{background:rgba(255,255,255,.22)}.day.on .mini span{background:#5fd3b3}
+.day.done:not(.on){border-color:#9bd3c2;background:var(--emt)}
+.clock{flex:none;display:flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums;padding:9px 14px;border-radius:12px;background:var(--soft)}
+.clock svg{width:16px;height:16px}
+.clock.low{background:var(--cot);color:#b8321f}
+.sync{flex:none;font-size:12.5px;color:var(--mute)}
+.prog{height:3px;background:var(--line)}.prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--em2));transition:width .5s}
+.warn{display:none;background:var(--cot);color:#8f2414;font-size:14.5px;font-weight:500}
+.warn .wrap{max-width:1100px;padding-block:9px;display:flex;gap:10px;align-items:center}
+.warn svg{flex:none;width:18px;height:18px}
+@media(max-width:640px){.sync{display:none}.bar .wrap{gap:8px}.day{min-width:54px;padding-inline:9px}.clock{padding:9px 10px}}
+</style>
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <nav class="days" id="days" aria-label="Days"></nav>
+    <span class="sync" id="sync"></span>
+    <span class="clock" id="clockBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="clock">50:00</span></span>
+  </div>
+  <div class="prog"><span id="prog"></span></div>
+  <div class="warn" id="warn" role="status"><div class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg><span id="warnTxt"></span></div></div>
+</div>
+
+<style>
+.start{position:relative;margin-top:-56px;z-index:2;padding-bottom:70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.start .card{padding:clamp(20px,3.4vw,34px)}
+.start h2{font-size:28px;margin-bottom:6px}
+.start .sub{color:var(--mute);margin:0 0 18px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #d5dbe4;border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input[type=text]::placeholder,textarea::placeholder{color:#9aa3b2}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 4px rgba(11,122,99,.14)}
+button:focus-visible{outline:3px solid rgba(11,122,99,.45);outline-offset:2px}
+textarea{min-height:110px;resize:vertical;line-height:1.55}
+.rules{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rules li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.rules svg{flex:none;width:34px;height:34px}
+.go{display:inline-flex;align-items:center;gap:10px;background:var(--em);color:#fff;border:0;border-radius:14px;padding:14px 26px;font-weight:700;font-size:17px;min-height:52px;margin-top:22px;box-shadow:0 6px 18px rgba(11,122,99,.3);transition:transform .15s,background .15s}
+.go:hover{background:#09695a;transform:translateY(-1px)}
+.err{color:#b8321f;font-size:14.5px;min-height:22px;margin-top:10px}
+@media(max-width:640px){.form,.rules{grid-template-columns:minmax(0,1fr)}.start{margin-top:-30px}}
+</style>
+<main class="wrap start" id="start">
+  <div class="card">
+    <h2 class="nocopy">Press pass</h2>
+    <p class="sub nocopy">Write your name so your answers reach your teacher.</p>
+    <div class="form">
+      <div><label class="f" for="nm">Name and surname</label><input type="text" id="nm" autocomplete="off" maxlength="60" placeholder="e.g. Aruzhan Bekova"></div>
+      <div><label class="f" for="cl">Class</label><input type="text" id="cl" autocomplete="off" maxlength="12" placeholder="e.g. 11A"></div>
+    </div>
+    <ul class="rules nocopy">
+      <li><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#e6f4ef"/><circle cx="17" cy="18" r="8" fill="none" stroke="#0b7a63" stroke-width="2.2"/><path d="M17 14v4l3 2M14 8h6" stroke="#0b7a63" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span><b>50 minutes</b> for six editions. The clock starts when you press Start.</span></li>
+      <li><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#e6f4ef"/><path d="M10 18l5 5 9-11" stroke="#0b7a63" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span><b>Saved as you type</b> and sent to your teacher.</span></li>
+      <li><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fdece8"/><rect x="9" y="11" width="16" height="12" rx="2" fill="none" stroke="#e8553f" stroke-width="2.2"/><path d="M13 27h8" stroke="#e8553f" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Stay on this page.</b> Every time you leave the tab, it is recorded.</span></li>
+      <li><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#fdece8"/><rect x="11" y="9" width="12" height="16" rx="2" fill="none" stroke="#e8553f" stroke-width="2.2"/><path d="M9 9l16 16" stroke="#e8553f" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>No copy and paste.</b> Write in your own words.</span></li>
+    </ul>
+    <div class="err" id="err" role="alert"></div>
+    <button class="go" id="go">Start the week <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</main>
+
+<style>
+.page{display:none;padding:28px 0 56px}
+.page.in{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ed{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:22px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line)}
+.ed .txt{padding:clamp(20px,3vw,30px);background:#fff;display:flex;flex-direction:column;justify-content:center}
+.ed .kick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.ed .kick span{background:var(--co);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;letter-spacing:.02em}
+.ed h2{font-size:clamp(28px,4.2vw,40px);margin:10px 0 8px}
+.ed .news{font-family:Fraunces,serif;font-size:18px;color:#3a4352;font-style:italic;line-height:1.35}
+.ed .art{position:relative;min-height:220px}
+.ed .art svg{position:absolute;inset:0;width:100%;height:100%}
+.t0 .art{background:linear-gradient(160deg,#dff1ea,#bfe3d6)}.t1 .art{background:linear-gradient(160deg,#fde6df,#f7c7b9)}
+.t2 .art{background:linear-gradient(160deg,#e4eefb,#c9dbf3)}.t3 .art{background:linear-gradient(160deg,#fbefd9,#f4d9a6)}
+.t4 .art{background:linear-gradient(160deg,#e9e6f6,#d1cbee)}.t5 .art{background:linear-gradient(160deg,#dff1ea,#f9d8cc)}
+@media(max-width:640px){.ed{grid-template-columns:minmax(0,1fr)}.ed .art{min-height:170px;order:-1}}
+.lead{font-size:17.5px;color:#2b3342;margin:22px 0 4px;max-width:68ch}
+.quote{position:relative;margin:18px 0;padding:22px 24px 22px 58px;background:var(--ink);color:#fff;border-radius:18px;font-family:Fraunces,serif;font-size:clamp(18px,2.3vw,21px);line-height:1.45}
+.quote::before{content:"\201C";position:absolute;left:18px;top:4px;font-size:64px;color:var(--co);font-family:Fraunces,serif}
+.quote small{display:block;font-family:Inter,sans-serif;font-size:14px;color:#b9c3d1;margin-top:8px}
+.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.box div{background:var(--soft);border-radius:14px;padding:14px}
+.box b{display:block;font-family:Fraunces,serif;font-size:19px;margin-bottom:2px}
+.box div:nth-child(1) b{color:var(--em)}.box div:nth-child(2) b{color:var(--co)}.box div:nth-child(3) b{color:#5a4bb8}
+@media(max-width:640px){.box{grid-template-columns:minmax(0,1fr)}}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 2px rgba(18,24,38,.04)}
+.q>.qt{font-weight:600;font-size:16.5px;margin-bottom:10px}
+.claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-top:1px dashed var(--line)}
+.claim:first-child{border-top:0;padding-top:2px}
+.claim .txt{font-weight:600}.claim .txt i{font-style:normal;color:var(--mute);margin-right:4px}
+.claim input{grid-column:1/-1}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:40px;min-width:52px;font-weight:700;color:var(--mute);transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.sel[data-v=U]{background:var(--em);color:#fff;box-shadow:0 2px 6px rgba(11,122,99,.3)}
+.seg button.sel[data-v=C]{background:var(--co);color:#fff;box-shadow:0 2px 6px rgba(232,85,63,.3)}
+.roles,.pick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.chip{border:1.5px solid #d5dbe4;background:#fff;border-radius:999px;padding:8px 16px;min-height:42px;font-weight:600;transition:all .15s}
+.chip:hover{border-color:#aeb7c5}
+.chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.roles .chip.sel[data-v=Create]{background:var(--em);border-color:var(--em)}.roles .chip.sel[data-v=Filter]{background:var(--co);border-color:var(--co)}.roles .chip.sel[data-v=Distribute]{background:#5a4bb8;border-color:#5a4bb8}
+.pick .chip{text-align:left;border-radius:14px;padding:12px 16px;font-weight:500;width:100%}
+.pick .chip b{font-family:Fraunces,serif;font-size:18px;margin-right:6px}
+.pick .chip.sel{background:var(--emt);border-color:var(--em);color:var(--ink);box-shadow:inset 0 0 0 1px var(--em)}
+.lbl{font-size:13.5px;font-weight:600;color:var(--mute);margin:4px 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.wcbar{height:6px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden;position:relative}
+.wcbar span{display:block;height:100%;width:0;background:#aeb7c5;transition:width .3s,background .3s}
+.wcbar::after{content:"";position:absolute;left:66.6%;right:0;top:0;bottom:0;border-left:2px solid #fff}
+.wc{font-size:13.5px;color:var(--mute);margin-top:6px}.wc.ok{color:var(--em)}.wc.bad{color:#b8321f}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #d5dbe4;background:#fff;border-radius:14px;padding:12px 20px;min-height:50px;font-weight:600;transition:all .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#252d3d}
+.btn.red{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 6px 18px rgba(232,85,63,.3)}
+</style>
+<div class="wrap" id="pages"></div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(12,18,30,.5);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal .card{max-width:470px;width:100%;padding:24px;animation:rise .3s}
+.modal h3{font-size:24px;margin-bottom:8px}
+.modal ul{padding-left:20px;margin:8px 0;color:#b8321f}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.done{display:none;padding:40px 0 90px;text-align:center}
+.done svg{width:min(300px,80%);height:auto;margin:0 auto 10px;display:block}
+.done h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.done p{color:var(--mute);max-width:46ch;margin:0 auto}
+.stat{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.stat div{background:var(--soft);border-radius:16px;padding:14px 18px;min-width:150px;font-size:14px;color:var(--mute)}
+.stat b{display:block;font:700 30px Fraunces,serif;color:var(--ink)}
+.slip{animation:drop 2s .3s cubic-bezier(.5,0,.3,1) both}
+@keyframes drop{0%{transform:translateY(-30px);opacity:0}25%{opacity:1;transform:translateY(0)}55%{transform:translateY(0)}100%{transform:translateY(100px)}}
+.tick{animation:pop .5s 1.6s both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="card">
+  <h3 id="mT">Submit your answers?</h3>
+  <div id="mBody"></div>
+  <div class="row"><button class="btn" id="mNo">Keep working</button><button class="btn red" id="mYes">Submit</button></div>
+</div></div>
+<main class="wrap done nocopy" id="done">
+  <svg viewBox="0 0 300 220" aria-hidden="true">
+    <ellipse cx="150" cy="205" rx="110" ry="10" fill="#e3e7ee"/>
+    <defs><clipPath id="slot"><rect x="0" y="0" width="300" height="108"/></clipPath></defs><g clip-path="url(#slot)"><g class="slip"><rect x="118" y="10" width="64" height="80" rx="4" fill="#fff" stroke="#c9d1dc" stroke-width="2"/><rect x="128" y="24" width="10" height="10" rx="2" fill="none" stroke="#0b7a63" stroke-width="2"/><path d="M129 29l3 3 5-6" stroke="#0b7a63" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M144 29h28M128 48h44M128 58h36M128 68h40" stroke="#d5dbe4" stroke-width="3" stroke-linecap="round"/></g></g>
+    <rect x="70" y="100" width="160" height="100" rx="10" fill="#0b7a63"/><rect x="70" y="100" width="160" height="18" rx="6" fill="#0e9677"/>
+        <rect x="112" y="104" width="76" height="8" rx="4" fill="#063f34"/>
+    <rect x="96" y="140" width="108" height="36" rx="6" fill="#fff" opacity=".14"/>
+    <text x="150" y="164" text-anchor="middle" font-family="Fraunces,serif" font-size="13" font-weight="700" fill="#fff">RACCOON CITY</text>
+        <g class="tick" style="transform-origin:238px 96px"><circle cx="238" cy="96" r="24" fill="#e8553f"/><path d="M227 96l8 8 14-16" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+  <h2>Your vote is in, <span id="dName"></span>.</h2>
+  <p id="dMsg">Your answers have been sent to your teacher. You can close this page.</p>
+  <div class="stat"><div><b id="dAns">0</b>answers written</div><div><b id="dWords">0</b>words in your verdict</div><div><b id="dTime">0</b>minutes</div></div>
+</main>
+
+<script>
+const ART=[
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="196" rx="96" ry="9" fill="#0b7a63" opacity=".18"/>
+<rect x="138" y="168" width="44" height="22" rx="4" fill="#2c3646"/><rect x="112" y="186" width="96" height="8" rx="4" fill="#2c3646"/>
+<rect x="58" y="34" width="204" height="138" rx="16" fill="#1b2230"/><rect x="58" y="34" width="204" height="10" rx="5" fill="#2f3a4d"/>
+<rect x="70" y="48" width="180" height="112" rx="8" fill="#cfe9df"/>
+<rect x="70" y="48" width="180" height="112" rx="8" fill="url(#g0)"/>
+<defs><linearGradient id="g0" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e9f6f1"/><stop offset="1" stop-color="#a9d8c7"/></linearGradient></defs>
+<circle cx="160" cy="90" r="17" fill="#121826"/><path d="M126 140c4-22 18-32 34-32s30 10 34 32z" fill="#121826"/><path d="M155 112l5 12 5-12" fill="#e8553f"/>
+<rect x="70" y="132" width="180" height="20" fill="#e8553f"/><rect x="70" y="132" width="42" height="20" fill="#121826"/>
+<text x="91" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">LIVE</text>
+<rect x="120" y="139" width="92" height="6" rx="3" fill="#fff" opacity=".85"/>
+<circle cx="236" cy="62" r="5" fill="#e8553f"/></svg>`,
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><path d="M90 0 L40 196 H140Z" fill="#fff" opacity=".35"/><path d="M230 0 L180 196 H280Z" fill="#fff" opacity=".35"/>
+<ellipse cx="160" cy="198" rx="130" ry="9" fill="#e8553f" opacity=".2"/>
+<rect x="52" y="112" width="76" height="84" rx="6" fill="#0b7a63"/><rect x="52" y="112" width="76" height="10" rx="5" fill="#0e9677"/><rect x="46" y="104" width="88" height="12" rx="4" fill="#0a5e4d"/>
+<rect x="192" y="112" width="76" height="84" rx="6" fill="#e8553f"/><rect x="192" y="112" width="76" height="10" rx="5" fill="#f07a66"/><rect x="186" y="104" width="88" height="12" rx="4" fill="#c4402c"/>
+<path d="M90 104 q2-26 14-34" stroke="#121826" stroke-width="3" fill="none"/><rect x="99" y="60" width="12" height="16" rx="6" fill="#121826"/>
+<path d="M230 104 q-2-26 -14-34" stroke="#121826" stroke-width="3" fill="none"/><rect x="209" y="60" width="12" height="16" rx="6" fill="#121826"/>
+<circle cx="90" cy="150" r="13" fill="#fff" opacity=".9"/><path d="M84 150l4 4 8-9" stroke="#0b7a63" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="230" cy="150" r="13" fill="#fff" opacity=".9"/><path d="M225 145l10 10M235 145l-10 10" stroke="#e8553f" stroke-width="3" stroke-linecap="round"/>
+<text x="160" y="40" text-anchor="middle" font-family="Fraunces,serif" font-size="22" font-weight="700" fill="#121826">VS</text></svg>`,
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><ellipse cx="150" cy="200" rx="70" ry="8" fill="#3a5ea8" opacity=".2"/>
+<rect x="104" y="20" width="92" height="178" rx="18" fill="#121826"/><rect x="112" y="34" width="76" height="150" rx="10" fill="#fff"/><rect x="138" y="25" width="24" height="5" rx="2.5" fill="#2f3a4d"/>
+<rect x="120" y="44" width="40" height="6" rx="3" fill="#c9d1dc"/>
+<rect x="122" y="128" width="14" height="44" rx="3" fill="#0b7a63"/><rect x="143" y="92" width="14" height="80" rx="3" fill="#0b7a63"/><rect x="164" y="146" width="14" height="26" rx="3" fill="#e8553f"/>
+<path d="M120 172h60" stroke="#c9d1dc" stroke-width="2"/>
+<g><rect x="190" y="52" width="92" height="46" rx="12" fill="#e8553f"/><path d="M204 98l-10 14 22-14z" fill="#e8553f"/>
+<text x="236" y="83" text-anchor="middle" font-family="Fraunces,serif" font-size="26" font-weight="700" fill="#fff">72%?</text></g>
+<circle cx="70" cy="70" r="22" fill="#fff" opacity=".7"/><circle cx="66" cy="66" r="10" fill="none" stroke="#121826" stroke-width="4"/><path d="M73 73l10 10" stroke="#121826" stroke-width="5" stroke-linecap="round"/></svg>`,
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="200" rx="120" ry="9" fill="#b98420" opacity=".2"/>
+<g transform="rotate(-6 120 120)"><rect x="56" y="36" width="128" height="160" rx="8" fill="#fff"/><rect x="56" y="36" width="128" height="26" rx="8" fill="#121826"/>
+<text x="120" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">CONTRACT</text>
+<g fill="#d5dbe4"><rect x="70" y="74" width="100" height="6" rx="3"/><rect x="70" y="88" width="88" height="6" rx="3"/><rect x="70" y="102" width="96" height="6" rx="3"/><rect x="70" y="116" width="70" height="6" rx="3"/></g>
+<text x="70" y="146" font-family="Fraunces,Georgia,serif" font-size="13" font-weight="700" fill="#121826">2,000,000 doses</text>
+<path d="M72 176 q10 -14 20 0 t20 0 t18 -4" stroke="#1f4fbf" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="160" cy="174" r="14" fill="#e8553f"/><circle cx="160" cy="174" r="9" fill="none" stroke="#fff" stroke-width="2"/></g>
+<g transform="rotate(14 240 120)"><rect x="222" y="60" width="36" height="16" rx="3" fill="#5b6474"/><rect x="226" y="76" width="28" height="98" rx="6" fill="#e9f6f1" stroke="#0b7a63" stroke-width="3"/><rect x="229" y="118" width="22" height="52" rx="3" fill="#0e9677"/><path d="M232 96h10M232 106h10" stroke="#0b7a63" stroke-width="2.5" stroke-linecap="round"/></g>
+<g><circle cx="262" cy="44" r="16" fill="none" stroke="#f2b84b" stroke-width="5"/><circle cx="286" cy="44" r="16" fill="none" stroke="#f2b84b" stroke-width="5"/></g></svg>`,
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="200" rx="120" ry="9" fill="#5a4bb8" opacity=".2"/>
+<path d="M70 92 L160 50 L250 92Z" fill="#f7f4ff"/><path d="M70 92 L160 50 L250 92" stroke="#5a4bb8" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<rect x="76" y="92" width="168" height="10" fill="#d1cbee"/>
+<g fill="#fff">${[88,118,148,178,208].map(x=>`<rect x="${x}" y="104" width="16" height="76"/>`).join('')}</g>
+<g fill="#d1cbee">${[88,118,148,178,208].map(x=>`<rect x="${x+11}" y="104" width="5" height="76"/>`).join('')}</g>
+<rect x="66" y="180" width="188" height="14" rx="3" fill="#5a4bb8"/>
+<g stroke="#5a4bb8" stroke-width="4" fill="none" stroke-linecap="round"><path d="M160 38 a14 14 0 0 1 0 0"/><path d="M146 30 q14-14 28 0"/><path d="M136 20 q24-24 48 0"/></g>
+<g><rect x="232" y="36" width="64" height="40" rx="10" fill="#0b7a63"/><path d="M244 76l-6 12 16-12z" fill="#0b7a63"/><path d="M244 50h40M244 60h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+<g><rect x="26" y="40" width="50" height="40" rx="8" fill="#e8553f"/><path d="M38 40v-8a13 13 0 0 1 26 0v8" stroke="#e8553f" stroke-width="6" fill="none"/><circle cx="51" cy="58" r="5" fill="#fff"/><rect x="49" y="60" width="4" height="10" rx="2" fill="#fff"/></g></svg>`,
+`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet"><ellipse cx="160" cy="200" rx="100" ry="9" fill="#0b7a63" opacity=".2"/>
+<rect x="152" y="40" width="16" height="148" rx="4" fill="#121826"/><rect x="112" y="186" width="96" height="10" rx="5" fill="#121826"/><circle cx="160" cy="40" r="10" fill="#e8553f"/>
+<g transform="rotate(-8 160 64)"><rect x="60" y="60" width="200" height="8" rx="4" fill="#121826"/>
+<path d="M76 68 L56 128 M76 68 L96 128" stroke="#5b6474" stroke-width="2"/><path d="M244 68 L224 128 M244 68 L264 128" stroke="#5b6474" stroke-width="2"/>
+<path d="M50 128 h52 q-26 26 -52 0z" fill="#0b7a63"/><path d="M218 128 h52 q-26 26 -52 0z" fill="#e8553f"/>
+<rect x="62" y="108" width="28" height="20" rx="3" fill="#fff" stroke="#0b7a63" stroke-width="3"/><path d="M76 110v16" stroke="#0b7a63" stroke-width="2"/>
+<path d="M232 128 l12-24 l12 24z" fill="#f2b84b"/><circle cx="244" cy="100" r="4" fill="#f2b84b"/></g>
+<text x="70" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0b7a63">KNOWLEDGE</text>
+<text x="252" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#c4402c">POWER</text></svg>`];
+
+{
+const DAYS=[
+ {k:'Monday',n:'Four claims, one newsroom: which of them can be checked?',t:'Claims on the news',m:8,html:`
+  <p class="lead">Write <b>U</b> if the claim is uncontestable (it can be checked) or <b>C</b> if it is contestable (people can reasonably disagree). Explain in a few words.</p>
+  <div class="q">${[
+   ['a','Turnout in the last election was 61%.'],
+   ['b','The new tax law is unfair to young people.'],
+   ['c','Raccoon City needs a strong leader more than a strong parliament.'],
+   ['d','Unemployment fell last year, according to official statistics.']
+  ].map(([l,t])=>`<div class="claim"><div class="txt"><i>${l})</i>${t}</div>
+   <div class="seg" data-f="t1${l}_cx" role="group" aria-label="Uncontestable or contestable"><button data-v="U" title="Uncontestable">U</button><button data-v="C" title="Contestable">C</button></div>
+   <input type="text" data-f="t1${l}_why" placeholder="Why?" aria-label="Why? claim ${l}"></div>`).join('')}</div>
+  <div class="q"><div class="qt">Claim d) is tricky. What exactly is certain in it, and what is not?</div><textarea data-f="t1_d"></textarea></div>`},
+ {k:'Tuesday',n:'Debate night: crime figures, borders and fear',t:'The debate',m:8,html:`
+  <p class="lead">A candidate says:</p>
+  <div class="quote">Under my leadership, crime has fallen by 20%. My opponent wants open borders and chaos in our streets. Ask yourself: do you feel safe?<small>Candidate, televised debate</small></div>
+  <div class="q"><div class="qt">1. Which part is a knowledge claim that can be checked? What evidence would you need?</div><textarea data-f="t2_1"></textarea></div>
+  <div class="q"><div class="qt">2. Which part tries to persuade without evidence? How does it work on the listener?</div><textarea data-f="t2_2"></textarea></div>`},
+ {k:'Wednesday',n:'"72% back the President" — read the small print',t:'The poll',m:8,html:`
+  <div class="quote">72% of Raccoon City residents support the President!<small>Headline · online poll on the website of the President's party · 1,200 votes · open for one day</small></div>
+  <div class="q"><div class="qt">1. Name two problems with this poll. Explain how each one could change the result.</div>
+   <div class="lbl">Problem 1</div><textarea data-f="t3_1a" style="min-height:72px"></textarea>
+   <div class="lbl">Problem 2</div><textarea data-f="t3_1b" style="min-height:72px"></textarea></div>
+  <div class="q"><div class="qt">2. Rewrite the headline so that it is honest.</div><input type="text" data-f="t3_2" maxlength="200"></div>
+  <div class="q"><div class="qt">3. How might a supporter and an opponent of the President read this headline differently?</div>
+   <div class="two"><div><div class="lbl">Supporter</div><textarea data-f="t3_3sup" style="min-height:80px"></textarea></div><div><div class="lbl">Opponent</div><textarea data-f="t3_3opp" style="min-height:80px"></textarea></div></div></div>`},
+ {k:'Thursday',n:'Vaccine deal: the Minister\'s husband gets the contract',t:'The scandal',m:8,html:`
+  <p class="lead">During a flu outbreak, the Minister of Health signed an emergency contract for 2 million vaccines. Journalists now find that the supplier belongs to her husband. She did not break the law: in an emergency, the rules allow contracts without an open tender. Last week she told the nation on TV that this vaccine is &ldquo;the safest choice for every family&rdquo;.</p>
+  <div class="q"><div class="qt">1. Was her action legal? Was it ethical? Explain the difference.</div><textarea data-f="t4_1"></textarea></div>
+  <div class="q"><div class="qt">2. Should leaders be held to a higher standard than ordinary citizens? Give one argument for and one against.</div>
+   <div class="two"><div><div class="lbl">For</div><textarea data-f="t4_2for" style="min-height:80px"></textarea></div><div><div class="lbl">Against</div><textarea data-f="t4_2against" style="min-height:80px"></textarea></div></div></div>`},
+ {k:'Friday',n:'Ministry of Information acts two days before the vote',t:'The Ministry decides',m:8,html:`
+  <p class="lead">Governments do not only use knowledge. They can play three roles:</p>
+  <div class="box"><div><b>Create</b>They produce knowledge: official statistics, reports, research.</div><div><b>Filter</b>They decide what people can know: they ban, delay or hide it.</div><div><b>Distribute</b>They spread knowledge: textbooks, state TV, messages.</div></div>
+  <p>Two days before the election, the Ministry of Information does three things. For each action, choose the role and write who benefits. One action can have two roles.</p>
+  ${[
+   ['a','Asks the statistics office to publish a report on rising prices only after the election.'],
+   ['b','Blocks a foreign news website for "spreading false information".'],
+   ['c','Sends every household an SMS with "verified facts about the election".']
+  ].map(([l,t],i)=>`<div class="q"><div class="qt">${i+1}. ${t}</div>
+   <div class="roles" data-f="t5${l}_role" data-multi="1">${['Create','Filter','Distribute'].map(r=>`<button class="chip" data-v="${r}">${r}</button>`).join('')}</div>
+   <div class="lbl">Who benefits?</div><input type="text" data-f="t5${l}_who" maxlength="200"></div>`).join('')}`},
+ {k:'Saturday',n:'Polls open tomorrow. Today, you give your verdict.',t:'Your verdict',m:10,html:`
+  <p class="lead">Choose one question and answer it in 100–150 words. Use at least one example from this week and one real example from our lessons (for example, the Harris–Trump debate, Partygate or election polls).</p>
+  <div class="q"><div class="pick" data-f="t6_q">${[
+   ['A','To what extent can we trust knowledge that comes from political authorities?'],
+   ['B',"Does political power make a person's knowledge claims more reliable or less?"],
+   ['C','What role do political authorities and institutions play in knowledge-creation and distribution?']
+  ].map(([l,t])=>`<button class="chip" data-v="${l}"><b>${l}.</b> ${t}</button>`).join('')}</div>
+   <textarea data-f="t6_text" style="min-height:240px" placeholder="Your verdict"></textarea><div class="wcbar"><span id="wcb"></span></div><div class="wc" id="wc">0 words</div></div>`}
+];
+const FIELDS=['t1a_cx','t1a_why','t1b_cx','t1b_why','t1c_cx','t1c_why','t1d_cx','t1d_why','t1_d','t2_1','t2_2','t3_1a','t3_1b','t3_2','t3_3sup','t3_3opp','t4_1','t4_2for','t4_2against','t5a_role','t5a_who','t5b_role','t5b_who','t5c_role','t5c_who','t6_q','t6_text'];
+const DAYF=[[0,9],[9,11],[11,16],[16,19],[19,25],[25,27]];
+const LIMIT=50*60*1000, KEY='tok-veloria.v2', URL=(window.SHEET_URL||'').trim();
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.a=S.a||{};S.leaves=S.leaves||0;S.away=S.away||0;S.pastes=S.pastes||0;S.log=S.log||[];
+if(!S.id)S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+const filled=f=>String(S.a[f]||'').trim()!=='';
+const elapsed=()=>S.started?((S.submittedAt||Date.now())-S.started):0;
+
+/* ---------- sending ---------- */
+let q=Promise.resolve(),dirty=false,lastSent='';
+function payload(type,extra){
+  const p={type,id:S.id,name:S.name,cls:S.cls,status:S.submittedAt?'submitted':'working',started:S.started,timeMs:elapsed(),
+    leaves:S.leaves,awaySec:Math.round(S.away/1000),pastes:S.pastes,words:words(S.a.t6_text),answers:{}};
+  FIELDS.forEach(f=>p.answers[f]=String(S.a[f]||''));
+  return Object.assign(p,extra||{});
+}
+function send(body){
+  if(!URL){$('#sync').textContent='Saved on this device';return Promise.resolve()}
+  $('#sync').textContent='Saving…';
+  q=q.then(()=>fetch(URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}))
+   .then(()=>{$('#sync').textContent='Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})})
+   .catch(()=>{$('#sync').textContent='Offline, will retry';dirty=true});
+  return q;
+}
+function sync(force){const p=payload('save');const s=JSON.stringify(p.answers)+p.leaves+p.pastes+p.status;if(!force&&s===lastSent&&!dirty)return;lastSent=s;dirty=false;send(p)}
+setInterval(()=>{if(S.started&&!S.submittedAt)sync()},20000);
+
+/* ---------- build pages ---------- */
+const pages=$('#pages');
+const AR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',AL=AR.replace('M5 12h14M13 6l6 6-6 6','M19 12H5M11 6l-6 6 6 6');
+pages.innerHTML=DAYS.map((d,i)=>`<section class="page" id="p${i}"><div class="ed t${i} nocopy"><div class="txt"><div class="kick"><span>Edition ${i+1}</span>${d.k} · about ${d.m} min</div><h2>Task ${i+1}. ${d.t}</h2><div class="news">${d.n}</div></div><div class="art">${ART[i]}</div></div><div class="body">${d.html}</div>
+ <div class="nav">${i?`<button class="btn" data-go="${i-1}">${AL} ${DAYS[i-1].k}</button>`:'<span></span>'}${i<5?`<button class="btn dark" data-go="${i+1}">${DAYS[i+1].k} ${AR}</button>`:'<button class="btn red" id="submit">Submit my answers</button>'}</div></section>`).join('');
+pages.querySelectorAll('.body > p,.body .quote,.body .box,.qt,.claim .txt,.lbl,.pick').forEach(e=>e.classList.add('nocopy'));
+$('#days').innerHTML=DAYS.map((d,i)=>`<button class="day" data-go="${i}" aria-label="${d.k}"><b>${d.k.slice(0,3)}</b><span class="mini"><span></span></span></button>`).join('');
+
+function paintDays(){document.querySelectorAll('.day').forEach((b,i)=>{const[a,z]=DAYF[i];const fs=FIELDS.slice(a,z);const n=fs.filter(filled).length;
+  b.classList.toggle('on',i===S.day);b.classList.toggle('done',n===fs.length);b.querySelector('.mini span').style.width=(n/fs.length*100)+'%';b.title=`${DAYS[i].k}: ${n} of ${fs.length} answered`});
+  $('#prog').style.width=(FIELDS.filter(filled).length/FIELDS.length*100)+'%'}
+function show(i){S.day=+i;save();document.querySelectorAll('.page').forEach((p,j)=>{const on=j===S.day;p.style.display=on?'block':'none';p.classList.toggle('in',on)});paintDays();
+  const d=document.querySelector('.day.on');if(d)d.scrollIntoView({inline:'nearest',block:'nearest'});window.scrollTo(0,0);sync()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!S.submittedAt)show(g.dataset.go)});
+
+/* inputs */
+pages.querySelectorAll('input[data-f],textarea[data-f]').forEach(el=>{
+  el.value=S.a[el.dataset.f]||'';
+  el.addEventListener('input',()=>{S.a[el.dataset.f]=el.value;save();paintDays();if(el.dataset.f==='t6_text')wc()});
+  el.addEventListener('blur',()=>sync());
+  el.setAttribute('autocomplete','off');el.setAttribute('spellcheck','true');
+});
+pages.querySelectorAll('[data-f].seg,[data-f].roles,[data-f].pick').forEach(g=>{
+  const f=g.dataset.f,multi=!!g.dataset.multi;
+  const paint=()=>{const v=String(S.a[f]||'').split(' + ');g.querySelectorAll('button').forEach(b=>{const on=v.includes(b.dataset.v);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})};
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v=String(S.a[f]||'').split(' + ').filter(Boolean);
+    if(multi){v=v.includes(b.dataset.v)?v.filter(x=>x!==b.dataset.v):v.concat(b.dataset.v);v=['Create','Filter','Distribute'].filter(x=>v.includes(x))}else v=[b.dataset.v];
+    S.a[f]=v.join(' + ');save();paint();paintDays();sync()});
+  paint();
+});
+function wc(){const n=words(S.a.t6_text),e=$('#wc'),b=$('#wcb');e.textContent=n+' words · aim for 100–150';const c=n>=100&&n<=150?'ok':n>150?'bad':'';e.className='wc '+c;b.style.width=Math.min(100,n/150*100)+'%';b.style.background=c==='ok'?'#0b7a63':c==='bad'?'#e8553f':'#aeb7c5'}
+wc();
+
+/* ---------- integrity: copy, paste, leaving ---------- */
+['copy','cut'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest('textarea,input'))e.preventDefault()}));
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('textarea,input'))e.preventDefault()});
+function blockPaste(e){if(!S.started||S.submittedAt)return;e.preventDefault();S.pastes++;save();flash('Pasting is switched off. Write your answer yourself.');send(payload('event',{event:'paste attempt'}))}
+document.addEventListener('paste',blockPaste,true);
+document.addEventListener('drop',e=>{if(e.target.closest('textarea,input'))blockPaste(e)},true);
+let awayAt=0,unloading=false;
+window.addEventListener('beforeunload',()=>{unloading=true});
+function left(){if(unloading||!S.started||S.submittedAt||awayAt)return;awayAt=Date.now();S.leaves++;S.log.push(new Date().toLocaleTimeString());save()}
+function back(){if(!awayAt)return;const ms=Date.now()-awayAt;awayAt=0;S.away+=ms;save();
+  flash(`You left this page ${S.leaves} time${S.leaves>1?'s':''}. This is recorded and your teacher can see it.`);
+  send(payload('event',{event:'left tab',awaySecThis:Math.round(ms/1000)}))}
+document.addEventListener('visibilitychange',()=>document.hidden?left():back());
+window.addEventListener('blur',left);window.addEventListener('focus',back);
+let ft;function flash(t){$('#warnTxt').textContent=t;$('#warn').style.display='block';clearTimeout(ft);ft=setTimeout(()=>$('#warn').style.display='none',7000)}
+window.addEventListener('pagehide',()=>{if(S.started&&!S.submittedAt&&URL&&navigator.sendBeacon){try{navigator.sendBeacon(URL,new Blob([JSON.stringify(payload('save'))],{type:'text/plain'}))}catch(e){}}});
+
+/* ---------- clock ---------- */
+function tick(){if(!S.started)return;const left=LIMIT-elapsed(),c=$('#clock');
+  const m=Math.max(0,Math.ceil(left/1000));c.textContent=(left<0?'+':'')+String(Math.floor(Math.abs(left)/60000)).padStart(2,'0')+':'+String(Math.floor(Math.abs(left)/1000)%60).padStart(2,'0');
+  $('#clockBox').classList.toggle('low',left<5*60000);if(left<0&&!S.overNoted){S.overNoted=1;save();flash('Time is up. Finish your sentence and press Submit on Saturday.')}}
+setInterval(tick,1000);
+
+/* ---------- start ---------- */
+function begin(){$('#start').style.display='none';$('#hero').classList.add('small');$('#bar').hidden=false;$('#who').textContent=S.name+(S.cls?' · '+S.cls:'');show(S.day||0);tick()}
+$('#go').addEventListener('click',()=>{const n=$('#nm').value.trim().replace(/\s+/g,' '),c=$('#cl').value.trim();
+  if(n.split(' ').length<2||n.length<4){$('#err').textContent='Please write your name and surname.';return}
+  if(!c){$('#err').textContent='Please write your class.';return}
+  S.name=n;S.cls=c;S.started=S.started||Date.now();save();begin();send(payload('save'))});
+$('#nm').value=S.name||'';$('#cl').value=S.cls||'';
+
+/* ---------- submit ---------- */
+function answeredCount(){return FIELDS.filter(filled).length}
+pages.addEventListener('click',e=>{if(e.target.id!=='submit')return;
+  const miss=DAYS.map((d,i)=>{const[a,z]=DAYF[i];const n=FIELDS.slice(a,z).filter(f=>!filled(f)).length;return n?`${d.k}: ${n} empty`:''}).filter(Boolean);
+  const w=words(S.a.t6_text);
+  $('#mBody').innerHTML=(miss.length?`<p>Some answers are still empty:</p><ul>${miss.map(m=>`<li>${m}</li>`).join('')}</ul>`:'<p>All answers are filled in.</p>')+
+   (w<100||w>150?`<p>Your verdict has ${w} words; the task asks for 100–150.</p>`:'')+'<p>After you submit, you cannot change your answers.</p>';
+  $('#modal').style.display='flex'});
+$('#mNo').addEventListener('click',()=>$('#modal').style.display='none');
+$('#mYes').addEventListener('click',()=>{S.submittedAt=Date.now();save();$('#modal').style.display='none';send(payload('save'));finish()});
+function finish(){$('#bar').hidden=true;$('#hero').classList.add('small');$('#pages').style.display='none';$('#start').style.display='none';$('#done').style.display='block';
+  $('#dName').textContent=(S.name||'').split(' ')[0];$('#dAns').textContent=answeredCount()+'/'+FIELDS.length;$('#dWords').textContent=words(S.a.t6_text);
+  $('#dTime').textContent=Math.round(elapsed()/60000);if(!URL)$('#dMsg').textContent='Your answers are saved on this device. Show this screen to your teacher.'}
+
+if(S.submittedAt)finish();else if(S.started)begin();
+}
+
+</script>
+</body>
+</html>
